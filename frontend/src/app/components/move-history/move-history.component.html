@@ -1,0 +1,24 @@
+<div class="move-history">
+  <h3>Move History</h3>
+  <div class="history-content" *ngIf="moves.length > 0; else noMoves">
+    <table>
+      <thead>
+        <tr>
+          <th>Move</th>
+          <th>Player</th>
+          <th>Position</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let move of moves" [ngClass]="'player-' + move.player.toLowerCase()">
+          <td>{{ move.moveNumber }}</td>
+          <td>{{ move.player }}</td>
+          <td>{{ move.position }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #noMoves>
+    <p class="no-moves">No moves yet</p>
+  </ng-template>
+</div>

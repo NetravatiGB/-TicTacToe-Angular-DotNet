@@ -1,0 +1,58 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>Tic Tac Toe</h1>
+    <div class="mode-selector">
+      <label>
+        <input type="radio" name="mode" [value]="0" [(ngModel)]="selectedMode" (change)="onModeChange()">
+        Two Player
+      </label>
+      <label>
+        <input type="radio" name="mode" [value]="1" [(ngModel)]="selectedMode" (change)="onModeChange()">
+        vs Computer
+      </label>
+    </div>
+  </header>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="game-layout" *ngIf="game">
+    <div class="left-panel">
+      <app-scoreboard
+        [scoreboard]="scoreboard"
+        (resetScoreboard)="resetScoreboard()"
+      ></app-scoreboard>
+
+      <app-move-history [moves]="game.moveHistory"></app-move-history>
+    </div>
+
+    <div class="center-panel">
+      <div class="status-message" [ngClass]="{
+        'status-won': game.status === 'Won',
+        'status-draw': game.status === 'Draw'
+      }">
+        {{ statusMessage }}
+      </div>
+
+      <app-game-board
+        [board]="game.board"
+        [winningCells]="game.winningCells"
+        [gameOver]="isGameOver"
+        (cellClick)="onCellClick($event)"
+      ></app-game-board>
+
+      <div class="action-buttons">
+        <button class="btn btn-primary" (click)="undoMove()" [disabled]="!canUndo">
+          Undo Last Move
+        </button>
+        <button class="btn btn-secondary" (click)="resetGame()">
+          Reset Game
+        </button>
+        <button class="btn btn-accent" (click)="startNewGame()">
+          New Game
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

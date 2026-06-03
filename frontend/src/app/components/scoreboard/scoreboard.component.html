@@ -1,0 +1,18 @@
+<div class="scoreboard">
+  <h3>Scoreboard</h3>
+  <div class="scores">
+    <div class="score-item x-score">
+      <span class="label">X Wins</span>
+      <span class="value">{{ scoreboard.xWins }}</span>
+    </div>
+    <div class="score-item draw-score">
+      <span class="label">Draws</span>
+      <span class="value">{{ scoreboard.draws }}</span>
+    </div>
+    <div class="score-item o-score">
+      <span class="label">O Wins</span>
+      <span class="value">{{ scoreboard.oWins }}</span>
+    </div>
+  </div>
+  <button class="btn btn-secondary" (click)="onReset()">Reset Scoreboard</button>
+</div>

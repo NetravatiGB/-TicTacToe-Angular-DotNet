@@ -1,0 +1,12 @@
+<div class="board">
+  <div *ngFor="let row of board; let i = index" class="board-row">
+    <div
+      *ngFor="let cell of row; let j = index"
+      class="cell"
+      [ngClass]="getCellClass(i, j)"
+      (click)="onCellClick(i, j)"
+    >
+      {{ cell }}
+    </div>
+  </div>
+</div>

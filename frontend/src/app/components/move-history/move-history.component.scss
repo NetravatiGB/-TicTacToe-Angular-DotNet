@@ -1,0 +1,55 @@
+.move-history {
+  background: #16213e;
+  border-radius: 12px;
+  padding: 1.5rem;
+
+  h3 {
+    margin: 0 0 1rem;
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+
+  .history-content {
+    max-height: 250px;
+    overflow-y: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      padding: 0.5rem;
+      text-align: center;
+      border-bottom: 1px solid #1a1a2e;
+    }
+
+    th {
+      color: #aaa;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    td {
+      font-size: 0.85rem;
+    }
+
+    tr.player-x td {
+      color: #e94560;
+    }
+
+    tr.player-o td {
+      color: #4fc3f7;
+    }
+  }
+
+  .no-moves {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+  }
+}
